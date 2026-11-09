@@ -23,6 +23,13 @@ func AnyToString(val any) (string, error) {
 			return "", nil
 		}
 		return strconv.Itoa(*value), nil
+	case int64:
+		return strconv.FormatInt(value, 10), nil
+	case *int64:
+		if value == nil {
+			return "", nil
+		}
+		return strconv.FormatInt(*value, 10), nil
 	case string:
 		return value, nil
 	case *string:
